@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EAGLE EXPRESS - Premium Logistics</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Color System */
+      --bg-dark: #0a0a0b;
+      --bg-dark-rgb: 10, 10, 11;
+      --surface-1: #111214;
+      --surface-2: #17181b;
+      --text-primary: #f5f7fa;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --orange: #ff6b00;
+      --blue: #3b82f6;
+      
+      /* Typography */
+      --font-family: 'General Sans', 'Satoshi', 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --letter-spacing-tight: -0.06em;
+      --line-height-tight: 0.9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: var(--line-height-tight);
+    }
+
+    h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+    h2 { font-size: clamp(2rem, 6vw, 3.5rem); }
+    h3 { font-size: 1.25rem; }
+    p { font-size: 1rem; }
+
+    /* Utilities */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 1.5rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .container { padding: 0 2rem; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-family);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--bg-dark);
+    }
+
+    .btn-primary:hover {
+      background: rgba(255, 107, 0, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-1);
+      color: var(--text-primary);
+      border: 1px solid var(--surface-2);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--orange);
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .section-subheading {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 300;
+    }
+
+    .metric-value {
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .metric-label {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Animations */
+    @keyframes float-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slide-in-right {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animate-float-up {
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .animate-float-up-delay-1 { animation-delay: 0.1s; }
+    .animate-float-up-delay-2 { animation-delay: 0.2s; }
+    .animate-float-up-delay-3 { animation-delay: 0.3s; }
+
+    .glow-pulse {
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      transition: all 0.3s ease;
+      padding: 1rem 0;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 10, 11, 0.95);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid var(--surface-2);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: linear-gradient(135deg, var(--orange), var(--blue));
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--bg-dark);
+      font-size: 1.25rem;
+    }
+
+    .logo-text h1 {
+      font-size: 1.125rem;
+      letter-spacing: -0.06em;
+    }
+
+    .logo-text p {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: -0.25rem;
+    }
+
+    .nav-desktop {
+      display: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.7);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-family);
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .nav-toggle {
+        display: none;
+      }
+    }
+
+    .nav-toggle span {
+      width: 1.5rem;
+      height: 0.15rem;
+      background: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .nav-mobile {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--surface-2);
+      padding: 1rem;
+    }
+
+    .nav-mobile.open {
+      display: block;
+    }
+
+    .nav-mobile a, .nav-mobile button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 0;
+      color: rgba(255, 255, 255, 0.7);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-family);
+      transition: color 0.3s ease;
+    }
+
+    .nav-mobile a:hover, .nav-mobile button:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-mobile .btn-primary {
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+    }
+
+    .hero-grid {
+      background-image: 
+        linear-gradient(0deg, transparent 24%, rgba(255,107,0,.05) 25%, rgba(255,107,0,.05) 26%, transparent 27%, transparent 74%, rgba(255,107,0,.05) 75%, rgba(255,107,0,.05) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(255,107,0,.05) 25%, rgba(255,107,0,.05) 26%, transparent 27%, transparent 74%, rgba(255,107,0,.05) 75%, rgba(255,107,0,.05) 76%, transparent 77%, transparent);
+      background-size: 50px 50px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-orbs {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.2;
+      animation: glow-pulse 4s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 384px;
+      height: 384px;
+      background: radial-gradient(circle, rgba(255, 107, 0, 0.3), transparent);
+      top: 0;
+      right: 33%;
+    }
+
+    .orb-2 {
+      width: 384px;
+      height: 384px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent);
+      bottom: 0;
+      left: 25%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .hero-content { padding: 0 1.5rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-content { padding: 0 2rem; }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--surface-1);
+      border: 1px solid var(--surface-2);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.7);
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .badge-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    .hero-heading {
+      margin: 2rem 0;
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    .hero-heading-line {
+      display: block;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      line-height: var(--line-height-tight);
+    }
+
+    .hero-heading-gradient {
+      background: linear-gradient(90deg, var(--orange), var(--orange), var(--blue));
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-shift 3s ease-in-out infinite;
+    }
+
+    .hero-subheading {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 40rem;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+
+    @media (min-width: 640px) {
+      .hero-buttons {
+        flex-direction: row;
+      }
+    }
+
+    .hero-metrics {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: rgba(17, 18, 20, 0.5);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--surface-2);
+      border-radius: 0.5rem;
+      max-width: 40rem;
+      margin-left: auto;
+      margin-right: auto;
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+    }
+
+    @media (min-width: 640px) {
+      .hero-metrics {
+        padding: 2rem;
+      }
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .metric-item {
+      text-align: center;
+    }
+
+    /* Section Styles */
+    section {
+      position: relative;
+      scroll-margin-top: 100px;
+    }
+
+    .section-spacing {
+      padding: 5rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .section-spacing {
+        padding: 8rem 0;
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .section-header-title {
+      margin-bottom: 1rem;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .service-card {
+      padding: 2rem;
+      background: rgba(17, 18, 20, 0.5);
+      border: 1px solid var(--surface-2);
+      border-radius: 0.5rem;
+      backdrop-filter: blur(4px);
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      background: rgba(23, 24, 27, 0.5);
+      border-color: rgba(255, 107, 0, 0.5);
+    }
+
+    .service-icon {
+      width: 3rem;
+      height: 3rem;
+      background: rgba(255, 107, 0, 0.1);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      transition: background 0.3s ease;
+      font-size: 1.5rem;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(255, 107, 0, 0.2);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* Infrastructure Section */
+    .infrastructure {
+      background: rgba(17, 18, 20, 0.3);
+    }
+
+    .infrastructure-grid {
+      display: grid;
+      gap: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .infrastructure-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .infra-content {
+      animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .infra-tag {
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .infra-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .infra-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .infra-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      background: var(--orange);
+      border-radius: 50%;
+      margin-top: 0.375rem;
+      flex-shrink: 0;
+    }
+
+    .infra-item h4 {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .infra-item p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+    }
+
+    .infra-visual {
+      position: relative;
+    }
+
+    .infra-card {
+      padding: 2rem;
+      background: rgba(17, 18, 20, 0.5);
+      border: 1px solid var(--surface-2);
+      border-radius: 0.5rem;
+      space: 1.5rem;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: rgba(23, 24, 27, 0.5);
+      border-radius: 0.375rem;
+      margin-bottom: 1rem;
+    }
+
+    .status-fill {
+      flex: 1;
+      height: 0.5rem;
+      background: var(--surface-2);
+      border-radius: 9999px;
+      margin: 0 1rem;
+      overflow: hidden;
+    }
+
+    .status-bar:nth-child(1) .status-fill::after {
+      content: '';
+      display: block;
+      height: 100%;
+      width: 90%;
+      background: linear-gradient(90deg, var(--orange), var(--blue));
+    }
+
+    .status-bar:nth-child(2) .status-fill::after {
+      content: '';
+      display: block;
+      height: 100%;
+      width: 95%;
+      background: linear-gradient(90deg, var(--orange), var(--blue));
+    }
+
+    .status-bar:nth-child(3) .status-fill::after {
+      content: '';
+      display: block;
+      height: 100%;
+      width: 98%;
+      background: linear-gradient(90deg, var(--orange), var(--blue));
+    }
+
+    .status-percent {
+      color: var(--orange);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .status-section {
+      border-top: 1px solid var(--surface-2);
+      padding-top: 1.5rem;
+      text-align: center;
+    }
+
+    .status-label {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    .status-text {
+      font-weight: 600;
+    }
+
+    .infra-orb {
+      position: absolute;
+      width: 6rem;
+      height: 6rem;
+      background: rgba(255, 107, 0, 0.05);
+      border-radius: 50%;
+      filter: blur(100px);
+      top: -1rem;
+      right: -1rem;
+    }
+
+    /* Metrics Section */
+    .metrics-section {
+      position: relative;
+    }
+
+    .metrics-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .metric-card {
+      padding: 2rem;
+      background: rgba(17, 18, 20, 0.5);
+      border: 1px solid var(--surface-2);
+      border-radius: 0.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: rgba(255, 107, 0, 0.5);
+    }
+
+    .metric-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Why Choose Us */
+    .why-choose-bg {
+      background: rgba(17, 18, 20, 0.2);
+    }
+
+    .why-choose-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .why-choose-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .why-choose-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .why-card {
+      padding: 1.5rem;
+      background: rgba(17, 18, 20, 0.5);
+      border: 1px solid var(--surface-2);
+      border-radius: 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .why-card:hover {
+      background: rgba(255, 107, 0, 0.05);
+    }
+
+    .why-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+      transition: transform 0.3s ease;
+    }
+
+    .why-card:hover .why-number {
+      transform: scale(1.1);
+    }
+
+    .why-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .why-card p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 384px;
+      height: 384px;
+      background: rgba(255, 107, 0, 0.1);
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.2;
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 10;
+      max-width: 56rem;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      padding: 2rem;
+      background: rgba(17, 18, 20, 0.5);
+      border: 1px solid var(--surface-2);
+      border-radius: 0.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    @media (min-width: 640px) {
+      .contact-card {
+        padding: 3rem;
+      }
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .contact-method {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-method:hover {
+      transform: translateY(-4px);
+    }
+
+    .contact-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      transition: background 0.3s ease;
+    }
+
+    .contact-icon.orange {
+      background: rgba(255, 107, 0, 0.1);
+      color: var(--orange);
+    }
+
+    .contact-icon.blue {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--blue);
+    }
+
+    .contact-method:hover .contact-icon {
+      background: rgba(255, 107, 0, 0.2);
+    }
+
+    .contact-method h3 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-value {
+      color: var(--orange);
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+
+    .contact-value:hover {
+      text-decoration: underline;
+    }
+
+    .contact-value.blue {
+      color: var(--blue);
+    }
+
+    .contact-value.text {
+      color: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-family);
+    }
+
+    .contact-value span {
+      display: block;
+    }
+
+    .contact-divider {
+      border-top: 1px solid var(--surface-2);
+      padding-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-info-box h4 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .contact-info-box p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+    }
+
+    .contact-info-box span {
+      display: block;
+    }
+
+    .contact-highlight {
+      color: var(--orange);
+      margin-top: 0.25rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-buttons {
+        flex-direction: row;
+      }
+    }
+
+    .contact-buttons .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(17, 18, 20, 0.5);
+      border: 1px solid var(--surface-2);
+      border-radius: 0.5rem;
+      margin-top: 3rem;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .star {
+      color: var(--orange);
+      font-size: 1rem;
+    }
+
+    .star.empty {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .rating-text {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.875rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--surface-2);
+      background: rgba(17, 18, 20, 0.3);
+      padding: 3rem 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-section h4 {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-section li:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand .logo-icon {
+      width: 2rem;
+      height: 2rem;
+      font-size: 1rem;
+    }
+
+    .footer-brand span {
+      font-weight: 700;
+    }
+
+    .footer-section p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--surface-2);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .hero-buttons {
+        width: 100%;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .contact-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo -->
+        <div class="nav-logo">
+          <div class="logo-icon">E</div>
+          <div class="logo-text" style="display: none;">
+            <h1>EAGLE</h1>
+            <p>EXPRESS</p>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="nav-desktop">
+          <button class="nav-link" onclick="scrollToSection('services')">Services</button>
+          <button class="nav-link" onclick="scrollToSection('infrastructure')">Infrastructure</button>
+          <button class="nav-link" onclick="scrollToSection('metrics')">Metrics</button>
+          <a href="tel:066 586 9191" class="btn btn-primary">Get in Touch</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="nav-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="nav-mobile">
+        <button class="nav-link" onclick="scrollToSection('services'); toggleMenu();">Services</button>
+        <button class="nav-link" onclick="scrollToSection('infrastructure'); toggleMenu();">Infrastructure</button>
+        <button class="nav-link" onclick="scrollToSection('metrics'); toggleMenu();">Metrics</button>
+        <a href="tel:066 586 9191" class="btn btn-primary" style="width: 100%; justify-content: center;">Get in Touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <span>Live across Durban</span>
+      </div>
+
+      <div class="hero-heading">
+        <span class="hero-heading-line">DURBAN MOVES</span>
+        <span class="hero-heading-line hero-heading-gradient">FASTER WITH US</span>
+      </div>
+
+      <p class="hero-subheading">
+        Premium logistics infrastructure built for speed, reliability, and precision. Enterprise-grade delivery solutions for modern business.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="tel:066 586 9191" class="btn btn-primary">
+          <span>📞</span>
+          <span>Call Now: 066 586 9191</span>
+        </a>
+        <button class="btn btn-secondary" onclick="scrollToSection('contact')">
+          <span>Request a Quote</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="metric-value">2.8K+</div>
+            <div class="metric-label">Deliveries/Month</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">24/7</div>
+            <div class="metric-label">Operations</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">98%</div>
+            <div class="metric-label">On-Time Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section-spacing">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-heading section-header-title">Premium Service Portfolio</h2>
+        <p class="section-subheading">Engineered logistics solutions for every business need</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0s;">
+          <div class="service-icon">⚡</div>
+          <h3>Same-Day Delivery</h3>
+          <p>Express courier service with guaranteed same-day delivery across Durban metro area</p>
+        </div>
+        <div class="service-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;">
+          <div class="service-icon">🛡️</div>
+          <h3>Commercial Solutions</h3>
+          <p>B2B logistics coordination for enterprises and corporate distribution networks</p>
+        </div>
+        <div class="service-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;">
+          <div class="service-icon">📈</div>
+          <h3>Scheduled Deliveries</h3>
+          <p>Recurring delivery programs with predictable timing and flexible scheduling</p>
+        </div>
+        <div class="service-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;">
+          <div class="service-icon">📊</div>
+          <h3>Local Dispatch</h3>
+          <p>Rapid local courier service optimized for Springfield Park commercial corridor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infrastructure Section -->
+  <section id="infrastructure" class="section-spacing infrastructure">
+    <div class="container">
+      <div class="infrastructure-grid">
+        <!-- Left Content -->
+        <div class="infra-content">
+          <p class="infra-tag">Enterprise Infrastructure</p>
+          <h2 class="section-heading" style="margin-top: 1rem; margin-bottom: 2rem;">Modern Logistics Operations</h2>
+
+          <ul class="infra-list">
+            <li class="infra-item">
+              <div class="infra-dot"></div>
+              <div>
+                <h4>Dispatch Systems</h4>
+                <p>Real-time route optimization and fleet tracking</p>
+              </div>
+            </li>
+            <li class="infra-item">
+              <div class="infra-dot"></div>
+              <div>
+                <h4>Fleet Management</h4>
+                <p>Modern vehicle fleet with GPS telemetry</p>
+              </div>
+            </li>
+            <li class="infra-item">
+              <div class="infra-dot"></div>
+              <div>
+                <h4>Operational Analytics</h4>
+                <p>Live metrics dashboards and performance tracking</p>
+              </div>
+            </li>
+            <li class="infra-item">
+              <div class="infra-dot"></div>
+              <div>
+                <h4>Reliability Infrastructure</h4>
+                <p>99.8% operational uptime commitment</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="infra-visual">
+          <div class="infra-card">
+            <div class="status-bar">
+              <div class="status-fill"></div>
+              <span class="status-percent">90%</span>
+            </div>
+            <div class="status-bar">
+              <div class="status-fill"></div>
+              <span class="status-percent">95%</span>
+            </div>
+            <div class="status-bar">
+              <div class="status-fill"></div>
+              <span class="status-percent">98%</span>
+            </div>
+
+            <div class="status-section">
+              <p class="status-label">System Status</p>
+              <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">All Systems Operational</span>
+              </div>
+            </div>
+          </div>
+          <div class="infra-orb"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Section -->
+  <section id="metrics" class="section-spacing metrics-section">
+    <div class="metrics-pattern">
+      <svg width="100%" height="100%" viewBox="0 0 1200 400">
+        <defs>
+          <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="20" cy="20" r="2" fill="currentColor" style="color: var(--orange); opacity: 0.1;"></circle>
+          </pattern>
+        </defs>
+        <rect width="1200" height="400" fill="url(#dots)"></rect>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0s;">
+          <div class="metric-icon">📦</div>
+          <div class="metric-value" id="deliveriesCount">0</div>
+          <div class="metric-label">Deliveries This Month</div>
+        </div>
+        <div class="metric-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;">
+          <div class="metric-icon">👥</div>
+          <div class="metric-value" id="customersCount">0</div>
+          <div class="metric-label">Active Customers</div>
+        </div>
+        <div class="metric-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;">
+          <div class="metric-icon">⚡</div>
+          <div class="metric-value" id="uptimeCount">0</div>
+          <div class="metric-label">System Uptime</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="section-spacing why-choose-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-heading section-header-title">Why Choose EAGLE EXPRESS</h2>
+        <p class="section-subheading">Premium logistics built on trust and performance</p>
+      </div>
+
+      <div class="why-choose-grid">
+        <div class="why-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0s;">
+          <div class="why-number">1</div>
+          <h3>Lightning Fast</h3>
+          <p>Same-day delivery across metro Durban</p>
+        </div>
+        <div class="why-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;">
+          <div class="why-number">2</div>
+          <h3>Reliable</h3>
+          <p>98% on-time delivery rate</p>
+        </div>
+        <div class="why-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;">
+          <div class="why-number">3</div>
+          <h3>Enterprise Grade</h3>
+          <p>24/7 operations and support</p>
+        </div>
+        <div class="why-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;">
+          <div class="why-number">4</div>
+          <h3>Transparent</h3>
+          <p>Real-time tracking and updates</p>
+        </div>
+        <div class="why-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;">
+          <div class="why-number">5</div>
+          <h3>Professional</h3>
+          <p>Trained and certified couriers</p>
+        </div>
+        <div class="why-card" style="animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;">
+          <div class="why-number">6</div>
+          <h3>Secure</h3>
+          <p>Insured and traceable shipments</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section-spacing contact">
+    <div class="container">
+      <div class="contact-content">
+        <div class="section-header">
+          <h2 class="section-heading section-header-title">Ready to Move Faster</h2>
+          <p class="section-subheading">Get in touch with EAGLE EXPRESS today</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-grid">
+            <a href="tel:066 586 9191" class="contact-method">
+              <div class="contact-icon orange">📞</div>
+              <h3>Phone</h3>
+              <a href="tel:066 586 9191" class="contact-value">066 586 9191</a>
+            </a>
+
+            <div class="contact-method">
+              <div class="contact-icon blue">📍</div>
+              <h3>Address</h3>
+              <p class="contact-value text">Unit 9, 8 Acaciafield Close<br>Springfield Park, Durban 4001</p>
+            </div>
+
+            <a href="https://wa.me/27665869191" target="_blank" rel="noopener noreferrer" class="contact-method">
+              <div class="contact-icon blue">💬</div>
+              <h3>WhatsApp</h3>
+              <div class="contact-value blue">+27 66 586 9191</div>
+            </a>
+          </div>
+
+          <div class="contact-divider"></div>
+
+          <div class="contact-info-grid">
+            <div class="contact-info-box">
+              <h4>Operational Hours</h4>
+              <p>
+                <span>Monday - Friday: 6:00 AM - 10:00 PM</span>
+                <span>Saturday: 7:00 AM - 6:00 PM</span>
+                <span>Sunday: 8:00 AM - 4:00 PM</span>
+                <span class="contact-highlight">24/7 Emergency Dispatch Available</span>
+              </p>
+            </div>
+
+            <div class="contact-info-box">
+              <h4>Service Area</h4>
+              <p>
+                <span>• Durban Metro Area</span>
+                <span>• Springfield Park (Headquarters)</span>
+                <span>• Surrounding Commercial Districts</span>
+                <span>• Extended Routes Available</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-buttons">
+            <a href="tel:066 586 9191" class="btn btn-primary">
+              <span>📞</span>
+              <span>Call Now</span>
+            </a>
+            <a href="https://wa.me/27665869191" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span>💬</span>
+              <span>Message on WhatsApp</span>
+            </a>
+          </div>
+
+          <div style="text-align: center;">
+            <div class="rating-badge">
+              <div class="stars">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star empty">★</span>
+                <span class="star empty">★</span>
+              </div>
+              <span class="rating-text">3.5 rating • 15 reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <div class="footer-brand">
+            <div class="logo-icon">E</div>
+            <span>EAGLE EXPRESS</span>
+          </div>
+          <p>Premium logistics for modern business</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Services</h4>
+          <ul>
+            <li>Same-Day Delivery</li>
+            <li>Commercial Solutions</li>
+            <li>Scheduled Deliveries</li>
+            <li>Local Dispatch</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li>About</li>
+            <li>Infrastructure</li>
+            <li>Careers</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+            <li>Shipping Terms</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 EAGLE EXPRESS. All rights reserved.</p>
+        <p>Durban-based premium logistics | Operating since 2024</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', toggleMenu);
+
+    function toggleMenu() {
+      mobileMenu.classList.toggle('open');
+    }
+
+    // Smooth scroll to sections
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        if (mobileMenu.classList.contains('open')) {
+          toggleMenu();
+        }
+      }
+    }
+
+    // Counter animations
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    });
+
+    const metricsSection = document.getElementById('metrics');
+    if (metricsSection) {
+      counterObserver.observe(metricsSection);
+    }
+
+    function animateCounters() {
+      const deliveriesCount = document.getElementById('deliveriesCount');
+      const customersCount = document.getElementById('customersCount');
+      const uptimeCount = document.getElementById('uptimeCount');
+
+      let deliveries = 0;
+      let customers = 0;
+      let uptime = 0;
+
+      const interval1 = setInterval(() => {
+        deliveries += 45;
+        if (deliveries >= 2850) {
+          deliveries = 2850;
+          clearInterval(interval1);
+        }
+        deliveriesCount.textContent = deliveries.toLocaleString();
+      }, 16);
+
+      const interval2 = setInterval(() => {
+        customers += 3;
+        if (customers >= 180) {
+          customers = 180;
+          clearInterval(interval2);
+        }
+        customersCount.textContent = customers.toLocaleString();
+      }, 16);
+
+      const interval3 = setInterval(() => {
+        uptime += 0.35;
+        if (uptime >= 99.8) {
+          uptime = 99.8;
+          clearInterval(interval3);
+        }
+        uptimeCount.textContent = uptime.toFixed(1) + '%';
+      }, 16);
+    }
+
+    // Prevent scroll when menu is open on mobile
+    const htmlElement = document.documentElement;
+    const originalStyle = htmlElement.style.overflow;
+
+    menuToggle.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('open')) {
+        htmlElement.style.overflow = 'hidden';
+      } else {
+        htmlElement.style.overflow = originalStyle;
+      }
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && mobileMenu.classList.contains('open')) {
+        toggleMenu();
+        htmlElement.style.overflow = originalStyle;
+      }
+    });
+  </script>
+</body>
+</html>
